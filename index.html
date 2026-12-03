@@ -43,7 +43,7 @@ html[lang=he] h1,html[lang=he] h2,html[lang=he] .join h3,html[lang=he] .go{font-
 .thumb{display:block;background:#fff;border-bottom:2px solid #14254A}
 .go{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:18px;padding:0 22px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
 .go:hover{background:#0b1630}
-.thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.thumb img{display:block;width:100%;height:auto}
 h2{margin:0;font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
 .lead{margin:4px 0 0;color:var(--soft)}
 .specs .wide{grid-column:1/-1}
@@ -100,7 +100,7 @@ const T = {
     hintOff: 'Tap the poster to enlarge it.',
     hintOn: 'Scroll sideways to read. Tap to reduce.',
     joinTitle: 'How to take part',
-    join: s => 'To participate, send an email to the address below with the subject “' + s + '”, including your name, age and phone number.',
+    join: (s, d) => 'To participate, send an email to the address below with the subject “' + s + '”' + (d ? ', including your name, age and phone number.' : '.'),
     copy: 'Copy address',
     copied: 'Address copied.',
     copyFail: 'Press and hold the address to copy it.',
@@ -119,7 +119,7 @@ const T = {
     hintOff: 'לחצו על המודעה להגדלה.',
     hintOn: 'גללו הצידה כדי לקרוא. לחצו להקטנה.',
     joinTitle: 'הרשמה',
-    join: s => 'להשתתפות, שלחו מייל לכתובת שלמטה עם הכותרת „' + s + '“, וציינו בו שם, גיל ומספר טלפון.',
+    join: (s, d) => 'להשתתפות, שלחו מייל לכתובת שלמטה עם הכותרת „' + s + '“' + (d ? ', וציינו בו שם, גיל ומספר טלפון.' : '.'),
     copy: 'העתקת הכתובת',
     copied: 'הכתובת הועתקה.',
     copyFail: 'לחצו לחיצה ארוכה על הכתובת כדי להעתיק.',
@@ -133,6 +133,7 @@ const STUDIES = [
     id: 'smell-memory',
     irb: 'Weizmann IRB 2843-1',
     contact: 'worg@weizmann.ac.il',
+    askDetails: true,
     poster: { en: 'posters/smell-memory-en.jpg', he: 'posters/smell-memory-he.jpg' },
     en: {
       name: 'Smell and Memory',
@@ -155,6 +156,36 @@ const STUDIES = [
       comp: '50 ₪ בסיום כל מפגש, ובונוס של 200 ₪ למשתתפים בכל 10 המפגשים',
       ages: '18-50',
       elig: ['חוש ריח תקין, גילאי 18-50', 'ללא ניתוחים בחלל האף או אף שבור', 'ללא היריון', 'ללא אלרגיות או רגישות יתר לריחות', 'ללא נטילת תרופות באופן קבוע', 'ללא אפילפסיה']
+    }
+  },
+  {
+    id: 'hormones-airflow',
+    contact: 'worg@weizmann.ac.il',
+    askDetails: false,
+    poster: { en: 'posters/hormones-airflow-en.jpg', he: 'posters/hormones-airflow-he.jpg' },
+    en: {
+      name: 'Hormonal influence on nasal airflow in women',
+      subject: 'Respiration and hormones',
+      irb: 'Weizmann IRB protocol 3396-2 ad 2',
+      procedure: 'Over 3 measurement days: 24-hour measurement of nasal breathing, a daily activity log, questionnaires and a saliva sample (for hormones).',
+      sessionsShort: '3 measurement days',
+      sessions: '3 measurement days',
+      compShort: '750 NIS total',
+      comp: '750 NIS for 3 measurement days (250 NIS per measurement day)',
+      ages: '20\u201340',
+      elig: ['Healthy women aged 20\u201340', 'Usually breathe through the nose', 'No neurological or psychiatric syndromes', 'No medications (except supplements and hormones)', 'A regular menstrual cycle, OR using combined hormonal contraceptives (pill, patch or ring) for at least 6 months. Women planning to become pregnant can also take part', 'Normal sense of smell, no nasal surgeries or illness', 'Sleeping through the night', 'Weizmann Institute employees cannot take part (students can)']
+    },
+    he: {
+      name: 'השפעת הורמונים על נשימה אפית בנשים',
+      subject: 'נשימה והורמונים',
+      irb: 'Weizmann IRB protocol 3396-2 ad 1',
+      procedure: 'במהלך 3 ימי מדידה: מדידת נשימה מהאף למשך 24 שעות, יומן פעילות, מענה על שאלונים ודגימת רוק (הורמונים בלבד).',
+      sessionsShort: '3 ימי מדידה',
+      sessions: '3 ימי מדידה',
+      compShort: '750 \u20aa סה״כ',
+      comp: '750 \u20aa עבור 3 ימי מדידה (250 \u20aa לכל יום מדידה)',
+      ages: '20-40',
+      elig: ['נשים בריאות בגילאי 20-40', 'בדרך כלל נושמות דרך האף', 'ללא תסמונות או מחלות נוירולוגיות או פסיכיאטריות', 'לא נוטלות תרופות (מלבד תוספים והורמונים)', 'בעלות מחזור חודשי סדיר, או משתמשות באמצעי מניעה הורמונלי משולב (גלולות, מדבקה או טבעת) לפחות חצי שנה. נשים המתכננות להרות יכולות גם להשתתף', 'חוש ריח תקין, ללא ניתוחי אף, ללא מחלות נשימה', 'שנת לילה יחסית רציפה', 'לא עובדות מכון ויצמן (סטודנטיות כן)']
     }
   }
 ];
@@ -184,18 +215,18 @@ const listView = t => head(t) + '<p class="count">' + esc(t.count(STUDIES.length
 const detailView = (t, s) => {
   const c = s[lang];
   const rows = [
-    [t.aim, esc(c.aim)],
+    c.aim ? [t.aim, esc(c.aim)] : null,
     [t.procedure, esc(c.procedure)],
     [t.sessions, esc(c.sessions)],
     [t.comp, esc(c.comp)],
     [t.elig, '<ul>' + c.elig.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>'],
-    [t.irb, '<bdi dir="ltr">' + esc(s.irb) + '</bdi>']
-  ].map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + r[1] + '</td></tr>').join('');
+    [t.irb, '<bdi dir="ltr">' + esc(c.irb || s.irb) + '</bdi>']
+  ].filter(Boolean).map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + r[1] + '</td></tr>').join('');
   return '<div class="head" style="padding-top:10px"><button type="button" class="back" id="back">' + esc(t.back) + '</button><h1>' + esc(c.name) + '</h1><p class="sub">' + esc(t.title + ', ' + t.org) + '</p></div>' +
     '<div class="detail" style="padding-top:24px"><div><button type="button" class="zoom" id="zoom" aria-pressed="false" aria-label="' + esc(c.name) + '">' +
     '<img src="' + esc(s.poster[lang]) + '" alt="' + esc(c.name) + '"></button><p class="hint" id="hint">' + esc(t.hintOff) + '</p></div>' +
     '<div class="side"><table><tbody>' + rows + '</tbody></table>' +
-    '<div class="join"><h3>' + esc(t.joinTitle) + '</h3><p>' + esc(t.join(c.name)) + '</p>' +
+    '<div class="join"><h3>' + esc(t.joinTitle) + '</h3><p>' + esc(t.join(c.subject || c.name, s.askDetails)) + '</p>' +
     '<p class="addr"><bdi dir="ltr">' + esc(s.contact) + '</bdi></p>' +
     '<div class="acts"><button type="button" class="btn" id="copy">' + esc(t.copy) + '</button></div>' +
     '<p class="note" id="note" aria-live="polite"></p></div></div></div>';
