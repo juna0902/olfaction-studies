@@ -54,10 +54,8 @@ h2{margin:0;font-size:28px;line-height:1.1;font-weight:700;letter-spacing:-.02em
 .more:hover{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:4px}
 .back{display:inline-flex;align-items:center;min-height:44px;margin:0 0 6px;padding:0;border:0;background:none;color:var(--blue);font:inherit;font-weight:500;cursor:pointer}
 .detail{display:grid;gap:24px;padding-block:8px 40px}
-.zoom{display:block;width:100%;padding:0;border:1px solid var(--rule);background:var(--bg);overflow:auto;cursor:zoom-in}
+.zoom{display:block;width:100%;border:2px solid #14254A;border-radius:12px;overflow:hidden;background:#fff}
 .zoom img{display:block;width:100%;height:auto}
-.zoom.on{cursor:zoom-out}
-.zoom.on img{width:250%;max-width:none}
 .hint{margin:8px 0 0;font-size:13px;color:var(--soft)}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:start;vertical-align:top;padding:10px 0;border-bottom:1px solid var(--rule)}
@@ -95,17 +93,14 @@ const T = {
     count: n => n === 1 ? '1 study recruiting' : n + ' studies recruiting',
     more: 'Details and poster →',
     back: '← All studies',
-    aim: 'Aim', procedure: 'Procedure', sessions: 'Sessions', comp: 'Compensation', ages: 'Ages',
-    elig: 'Eligibility', irb: 'Ethics approval', contact: 'Contact',
-    hintOff: 'Tap the poster to enlarge it.',
-    hintOn: 'Scroll sideways to read. Tap to reduce.',
+    about: 'About the study', procedure: 'Procedure', sessions: 'Duration', comp: 'Compensation', ages: 'Ages',
+    elig: 'Who can participate', lab: 'Lab', irb: 'Ethics approval', contact: 'Contact',
+    hint: 'Tap the poster to open it full size, then pinch to zoom.',
     joinTitle: 'How to take part',
-    join: (s, d) => 'To participate, send an email to the address below with the subject “' + s + '”' + (d ? ', including your name, age and phone number.' : '.'),
     copy: 'Copy address',
     copied: 'Address copied.',
     copyFail: 'Press and hold the address to copy it.',
     org: 'Weizmann Institute of Science',
-    foot: 'Olfaction Lab, Weizmann Institute of Science',
     lang: 'Language'
   },
   he: {
@@ -114,78 +109,81 @@ const T = {
     count: n => n === 1 ? 'מחקר אחד בגיוס' : n + ' מחקרים בגיוס',
     more: 'פרטים ומודעה ←',
     back: '→ כל המחקרים',
-    aim: 'מטרת המחקר', procedure: 'מהלך הניסוי', sessions: 'היקף', comp: 'פיצוי', ages: 'גילאים',
-    elig: 'קריטריונים', irb: 'אישור ועדת אתיקה', contact: 'יצירת קשר',
-    hintOff: 'לחצו על המודעה להגדלה.',
-    hintOn: 'גללו הצידה כדי לקרוא. לחצו להקטנה.',
+    about: 'על המחקר', procedure: 'מהלך הניסוי', sessions: 'משך ההשתתפות', comp: 'פיצוי כספי', ages: 'גילאים',
+    elig: 'מי יכול/ה להשתתף', lab: 'מעבדה', irb: 'אישור ועדת אתיקה', contact: 'יצירת קשר',
+    hint: 'לחצו על המודעה כדי לפתוח אותה בגודל מלא, ואז הגדילו בשתי אצבעות.',
     joinTitle: 'הרשמה',
-    join: (s, d) => 'להשתתפות, שלחו מייל לכתובת שלמטה עם הכותרת „' + s + '“' + (d ? ', וציינו בו שם, גיל ומספר טלפון.' : '.'),
     copy: 'העתקת הכתובת',
     copied: 'הכתובת הועתקה.',
     copyFail: 'לחצו לחיצה ארוכה על הכתובת כדי להעתיק.',
     org: 'מכון ויצמן למדע',
-    foot: 'מעבדת חוש הריח, מכון ויצמן למדע',
     lang: 'שפה'
   }
 };
+/* Every study text below is copied from that study's poster, in the same language. */
 const STUDIES = [
   {
     id: 'smell-memory',
-    irb: 'Weizmann IRB 2843-1',
     contact: 'worg@weizmann.ac.il',
-    askDetails: true,
     poster: { en: 'posters/smell-memory-en.jpg', he: 'posters/smell-memory-he.jpg' },
     en: {
       name: 'Smell and Memory',
-      aim: 'To study odor perception and how it relates to the chemical properties of odors, using participants’ verbal descriptions of different odors.',
-      procedure: 'You will smell and rate different odors.',
-      sessionsShort: '10 × up to 1 h',
-      sessions: '10 sessions on different days, up to 1 hour each',
-      compShort: '50 NIS per session',
-      comp: '50 NIS at the end of each session, plus a 200 NIS bonus for completing all 10 sessions',
-      ages: '18–50',
-      elig: ['Normal sense of smell, aged 18–50', 'No nasal surgery or broken nose', 'Not pregnant', 'No allergies or hypersensitivity to odors', 'No regular medication', 'No epilepsy']
+      lead: 'During the experiment you will be asked to smell and rate different odors.',
+      about: 'The study investigates odor perception and the link between perception and the chemical properties of odors. Odor perception is measured by collecting verbal descriptions of different odors.',
+      procedure: 'During the experiment you will be asked to smell and rate different odors.',
+      sessionsShort: '10 sessions on different days',
+      sessions: '10 sessions on different days, each up to one hour.',
+      compShort: '50 NIS at the end of each session',
+      comp: '50 NIS at the end of each session. Participants who attend all 10 sessions will receive a 200 NIS bonus.',
+      ages: '18-50',
+      elig: ['People with a normal sense of smell, aged 18-50', 'No nasal surgery / broken nose', 'Not pregnant women', 'No allergies / hypersensitivity to odors', 'No regular medication', 'No epilepsy'],
+      irb: 'IRB 2843-1',
+      join: 'For more details, send an email with the subject "Smell and Memory" to worg@weizmann.ac.il with your name, age and phone number.'
     },
     he: {
       name: 'ריח וזיכרון',
-      aim: 'לחקור את תפיסת הריח ואת הקשר בין תפיסה לתכונות הכימיות של ריחות, באמצעות איסוף תיאורים מילוליים של ריחות שונים.',
+      lead: 'במהלך הניסוי תתבקשו להריח ולדרג ריחות שונים.',
+      about: 'מטרת המחקר היא לחקור את תפיסת הריח, והקשר בין תפיסה לתכונות כימיות של ריחות. תפיסת הריח נמדדת באמצעות איסוף תיאורים מילוליים של ריחות שונים.',
       procedure: 'במהלך הניסוי תתבקשו להריח ולדרג ריחות שונים.',
-      sessionsShort: '10 × עד שעה',
-      sessions: '10 מפגשים בימים שונים, עד שעה כל מפגש',
-      compShort: '50 ₪ למפגש',
-      comp: '50 ₪ בסיום כל מפגש, ובונוס של 200 ₪ למשתתפים בכל 10 המפגשים',
+      sessionsShort: '10 פגישות בימים שונים',
+      sessions: '10 פגישות בימים שונים. כל פגישה בת עד שעה.',
+      compShort: '50 ₪ בסיום כל מפגש',
+      comp: '50 ₪ בסיום כל מפגש. נבדק/ת שיגיע לכל 10 המפגשים יקבל בונוס על סך 200 ₪.',
       ages: '18-50',
-      elig: ['חוש ריח תקין, גילאי 18-50', 'ללא ניתוחים בחלל האף או אף שבור', 'ללא היריון', 'ללא אלרגיות או רגישות יתר לריחות', 'ללא נטילת תרופות באופן קבוע', 'ללא אפילפסיה']
+      elig: ['בעלי חוש ריח תקין, בגילאי 18-50', 'ללא ניתוחים בחלל האף/ אף שבור', 'ללא נשים בהריון', 'ללא אלרגיות/רגישות יתר לריחות', 'ללא נטילת תרופות באופן קבוע', 'ללא אפילפסיה'],
+      irb: 'IRB 2843-1',
+      join: 'לפרטים נוספים יש לשלוח מייל עם הכותרת "ריח וזיכרון" לכתובת worg@weizmann.ac.il בציון שם, גיל, ומספר טלפון.'
     }
   },
   {
     id: 'hormones-airflow',
     contact: 'worg@weizmann.ac.il',
-    askDetails: false,
     poster: { en: 'posters/hormones-airflow-en.jpg', he: 'posters/hormones-airflow-he.jpg' },
     en: {
       name: 'Hormonal influence on nasal airflow in women',
-      subject: 'Respiration and hormones',
-      irb: 'Weizmann IRB protocol 3396-2 ad 2',
-      procedure: 'Over 3 measurement days: 24-hour measurement of nasal breathing, a daily activity log, questionnaires and a saliva sample (for hormones).',
+      procedure: ['Measuring nasal respiration for 24h', 'Document daily activities', 'Answering questionnaires', 'Saliva sample (for hormones)'],
       sessionsShort: '3 measurement days',
       sessions: '3 measurement days',
-      compShort: '750 NIS total',
-      comp: '750 NIS for 3 measurement days (250 NIS per measurement day)',
-      ages: '20\u201340',
-      elig: ['Healthy women aged 20\u201340', 'Usually breathe through the nose', 'No neurological or psychiatric syndromes', 'No medications (except supplements and hormones)', 'A regular menstrual cycle, OR using combined hormonal contraceptives (pill, patch or ring) for at least 6 months. Women planning to become pregnant can also take part', 'Normal sense of smell, no nasal surgeries or illness', 'Sleeping through the night', 'Weizmann Institute employees cannot take part (students can)']
+      compShort: '750 NIS (250 NIS per measurement day)',
+      comp: 'Compensation is 750 NIS for 3 measurement days (250 NIS per measurement day).',
+      ages: '20-40',
+      elig: ['Healthy women ages 20-40', 'Usually breathe through their nose', 'No neurological or psychiatric syndromes', 'No medications (except supplements and hormones)', 'Having a regular menstrual cycle OR using combined hormonal contraceptives (pills/ sticker/ ring) for at least 6 months. Women who plan to become pregnant can also participate', 'Normal sense of smell, no nasal surgeries or illness', 'Sleeping through the night', 'WIS workers cannot participate (students can)'],
+      lab: 'Human Olfaction Research lab headed by Prof. Noam Sobel',
+      irb: 'IRB protocol 3396-2 ad 2',
+      join: 'Participation and further details please send an email with the header "Respiration and hormones" to: worg@weizmann.ac.il'
     },
     he: {
       name: 'השפעת הורמונים על נשימה אפית בנשים',
-      subject: 'נשימה והורמונים',
-      irb: 'Weizmann IRB protocol 3396-2 ad 1',
-      procedure: 'במהלך 3 ימי מדידה: מדידת נשימה מהאף למשך 24 שעות, יומן פעילות, מענה על שאלונים ודגימת רוק (הורמונים בלבד).',
+      procedure: ['מדידת נשימה מהאף למשך 24 שעות', 'יומן פעילות', 'דגימת רוק (הורמונים בלבד)', 'מענה על שאלונים'],
       sessionsShort: '3 ימי מדידה',
       sessions: '3 ימי מדידה',
-      compShort: '750 \u20aa סה״כ',
-      comp: '750 \u20aa עבור 3 ימי מדידה (250 \u20aa לכל יום מדידה)',
+      compShort: '750 ₪ (250 ₪ לכל יום מדידה)',
+      comp: 'התגמול הוא 750 ₪, עבור 3 ימי מדידה (250 ₪ לכל יום מדידה).',
       ages: '20-40',
-      elig: ['נשים בריאות בגילאי 20-40', 'בדרך כלל נושמות דרך האף', 'ללא תסמונות או מחלות נוירולוגיות או פסיכיאטריות', 'לא נוטלות תרופות (מלבד תוספים והורמונים)', 'בעלות מחזור חודשי סדיר, או משתמשות באמצעי מניעה הורמונלי משולב (גלולות, מדבקה או טבעת) לפחות חצי שנה. נשים המתכננות להרות יכולות גם להשתתף', 'חוש ריח תקין, ללא ניתוחי אף, ללא מחלות נשימה', 'שנת לילה יחסית רציפה', 'לא עובדות מכון ויצמן (סטודנטיות כן)']
+      elig: ['נשים בריאות בגילאי 20-40', 'בדרך כלל נושמות דרך האף', 'ללא תסמונות/מחלות נוירולוגיות או פסיכיאטריות', 'לא נוטלות תרופות (מלבד תוספים והורמונים)', 'בעלות מחזור חודשי סדיר או משתמשות באמצעי מניעה הורמונלי משולב (גלולות/ מדבקה/ טבעת) לפחות חצי שנה. נשים המתכננות להרות יכולות גם להשתתף', 'חוש ריח תקין, ללא ניתוחי אף, ללא מחלות נשימה', 'שנת לילה יחסית רציפה', 'לא עובדות מכון ויצמן (כן סטודנטיות)'],
+      lab: 'הניסוי מתקיים במעבדת חקר חוש הריח בבני אדם של פרופ\' נעם סובל',
+      irb: 'IRB protocol 3396-2 ad 1',
+      join: 'לפרטים נוספים ולהשתתפות - שלחי מייל עם הכותרת "נשימה והורמונים" לכתובת worg@weizmann.ac.il'
     }
   }
 ];
@@ -204,7 +202,7 @@ const head = t => '<div class="head"><h1>' + esc(t.title) + '</h1><p class="sub"
 const listView = t => head(t) + '<p class="count">' + esc(t.count(STUDIES.length)) + '</p><div class="list">' + STUDIES.map(s => {
   const c = s[lang];
   return '<article class="card"><a class="thumb" href="#' + esc(s.id) + '" aria-label="' + esc(c.name) + '"><img src="' + esc(s.poster[lang]) + '" alt="" loading="lazy"></a>' +
-    '<div class="cbody"><h2>' + esc(c.name) + '</h2><p class="lead">' + esc(c.procedure) + '</p>' +
+    '<div class="cbody"><h2>' + esc(c.name) + '</h2>' + (c.lead ? '<p class="lead">' + esc(c.lead) + '</p>' : '') +
     '<dl class="specs"><div><dt>' + esc(t.sessions) + '</dt><dd>' + esc(c.sessionsShort) + '</dd></div>' +
     '<div><dt>' + esc(t.comp) + '</dt><dd>' + esc(c.compShort) + '</dd></div>' +
     '<div><dt>' + esc(t.ages) + '</dt><dd>' + esc(c.ages) + '</dd></div>' +
@@ -215,18 +213,19 @@ const listView = t => head(t) + '<p class="count">' + esc(t.count(STUDIES.length
 const detailView = (t, s) => {
   const c = s[lang];
   const rows = [
-    c.aim ? [t.aim, esc(c.aim)] : null,
-    [t.procedure, esc(c.procedure)],
+    c.about ? [t.about, esc(c.about)] : null,
+    [t.procedure, Array.isArray(c.procedure) ? '<ul>' + c.procedure.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>' : esc(c.procedure)],
     [t.sessions, esc(c.sessions)],
     [t.comp, esc(c.comp)],
     [t.elig, '<ul>' + c.elig.map(e => '<li>' + esc(e) + '</li>').join('') + '</ul>'],
-    [t.irb, '<bdi dir="ltr">' + esc(c.irb || s.irb) + '</bdi>']
+    c.lab ? [t.lab, esc(c.lab)] : null,
+    [t.irb, '<bdi dir="ltr">' + esc(c.irb) + '</bdi>']
   ].filter(Boolean).map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + r[1] + '</td></tr>').join('');
   return '<div class="head" style="padding-top:10px"><button type="button" class="back" id="back">' + esc(t.back) + '</button><h1>' + esc(c.name) + '</h1><p class="sub">' + esc(t.title + ', ' + t.org) + '</p></div>' +
-    '<div class="detail" style="padding-top:24px"><div><button type="button" class="zoom" id="zoom" aria-pressed="false" aria-label="' + esc(c.name) + '">' +
-    '<img src="' + esc(s.poster[lang]) + '" alt="' + esc(c.name) + '"></button><p class="hint" id="hint">' + esc(t.hintOff) + '</p></div>' +
+    '<div class="detail" style="padding-top:24px"><div><a class="zoom" href="' + esc(s.poster[lang]) + '" target="_blank" rel="noopener">' +
+    '<img src="' + esc(s.poster[lang]) + '" alt="' + esc(c.name) + '"></a><p class="hint">' + esc(t.hint) + '</p></div>' +
     '<div class="side"><table><tbody>' + rows + '</tbody></table>' +
-    '<div class="join"><h3>' + esc(t.joinTitle) + '</h3><p>' + esc(t.join(c.subject || c.name, s.askDetails)) + '</p>' +
+    '<div class="join"><h3>' + esc(t.joinTitle) + '</h3><p>' + esc(c.join) + '</p>' +
     '<p class="addr"><bdi dir="ltr">' + esc(s.contact) + '</bdi></p>' +
     '<div class="acts"><button type="button" class="btn" id="copy">' + esc(t.copy) + '</button></div>' +
     '<p class="note" id="note" aria-live="polite"></p></div></div></div>';
@@ -248,13 +247,6 @@ const render = () => {
 };
 
 const bindDetail = (t, study) => {
-  const zoom = document.getElementById('zoom');
-  const hint = document.getElementById('hint');
-  zoom.addEventListener('click', () => {
-    const on = zoom.classList.toggle('on');
-    zoom.setAttribute('aria-pressed', String(on));
-    hint.textContent = on ? t.hintOn : t.hintOff;
-  });
   document.getElementById('back').addEventListener('click', () => { location.hash = ''; });
   const note = document.getElementById('note');
   document.getElementById('copy').addEventListener('click', () => {
