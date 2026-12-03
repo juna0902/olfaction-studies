@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Olfaction lab studies</title>
+<title>Weizmann Olfaction Lab studies</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Rubik:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
@@ -83,12 +83,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 1
     <button type="button" id="lang-he" data-lang="he" lang="he" aria-pressed="false">עברית</button>
   </div>
 </div></div>
-<main><div class="wrap" id="app"><div class="head"><h1>Olfaction Lab</h1><p class="sub">Studies currently recruiting participants</p></div></div></main>
+<main><div class="wrap" id="app"><div class="head"><h1>Weizmann Olfaction Lab (WORG)</h1><p class="sub">Studies currently recruiting participants</p></div></div></main>
 <script>
 {
 const T = {
   en: {
-    title: 'Olfaction Lab',
+    title: 'Weizmann Olfaction Lab (WORG)',
     sub: 'Studies currently recruiting participants',
     count: n => n === 1 ? '1 study recruiting' : n + ' studies recruiting',
     more: 'Details and poster →',
@@ -104,7 +104,7 @@ const T = {
     lang: 'Language'
   },
   he: {
-    title: 'מעבדת חוש הריח',
+    title: 'מעבדת חוש הריח במכון ויצמן (WORG)',
     sub: 'מחקרים המגייסים כעת משתתפים',
     count: n => n === 1 ? 'מחקר אחד בגיוס' : n + ' מחקרים בגיוס',
     more: 'פרטים ומודעה ←',
@@ -219,7 +219,7 @@ const detailView = (t, s) => {
     c.lab ? [t.lab, esc(c.lab)] : null,
     [t.irb, '<bdi dir="ltr">' + esc(c.irb) + '</bdi>']
   ].filter(Boolean).map(r => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + r[1] + '</td></tr>').join('');
-  return '<div class="head" style="padding-top:10px"><button type="button" class="back" id="back">' + esc(t.back) + '</button><h1>' + esc(c.name) + '</h1><p class="sub">' + esc(t.title + ', ' + t.org) + '</p></div>' +
+  return '<div class="head" style="padding-top:10px"><button type="button" class="back" id="back">' + esc(t.back) + '</button><h1>' + esc(c.name) + '</h1><p class="sub">' + esc(t.title) + '</p></div>' +
     '<div class="detail" style="padding-top:24px"><div><a class="zoom" href="' + esc(s.poster[lang]) + '" target="_blank" rel="noopener">' +
     '<img src="' + esc(s.poster[lang]) + '" alt="' + esc(c.name) + '"></a><p class="hint">' + esc(t.hint) + '</p></div>' +
     '<div class="side"><table><tbody>' + rows + '</tbody></table>' +
