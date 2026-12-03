@@ -72,7 +72,7 @@ td li+li{margin-top:2px}
 .note{min-height:1.3em;margin:8px 0 0!important;font-size:13px;color:var(--soft)}
 footer{border-top:1px solid var(--rule)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-top:14px;padding-bottom:20px;font-size:13px;color:var(--soft)}
-@media(min-width:760px){.card{grid-template-columns:minmax(0,340px) minmax(0,1fr)}.thumb{border-bottom:0;border-inline-end:2px solid #14254A}.cbody{padding:24px 28px}.specs{grid-template-columns:repeat(3,minmax(0,1fr))}.go{align-self:flex-start}.detail{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:36px;align-items:start}.side{position:sticky;top:16px}}
+@media(min-width:760px){.card{grid-template-columns:minmax(0,340px) minmax(0,1fr)}.thumb{border-bottom:0;border-inline-end:2px solid #14254A}.cbody{padding:24px 28px}.specs{grid-template-columns:repeat(2,minmax(0,1fr))}.go{align-self:flex-start}.detail{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:36px;align-items:start}.side{position:sticky;top:16px}}
 @media(max-width:600px){th{width:7.5em;font-size:13px}table{font-size:14px}}
 </style>
 </head>
@@ -133,7 +133,7 @@ const STUDIES = [
       procedure: 'During the experiment you will be asked to smell and rate different odors.',
       sessionsShort: '10 sessions on different days',
       sessions: '10 sessions on different days, each up to one hour.',
-      compShort: '50 NIS at the end of each session',
+      compShort: '50 NIS at the end of each session + 200 NIS bonus for attending all 10 sessions',
       comp: '50 NIS at the end of each session. Participants who attend all 10 sessions will receive a 200 NIS bonus.',
       ages: '18-50',
       elig: ['People with a normal sense of smell, aged 18-50', 'No nasal surgery / broken nose', 'Not pregnant women', 'No allergies / hypersensitivity to odors', 'No regular medication', 'No epilepsy'],
@@ -147,7 +147,7 @@ const STUDIES = [
       procedure: 'במהלך הניסוי תתבקשו להריח ולדרג ריחות שונים.',
       sessionsShort: '10 פגישות בימים שונים',
       sessions: '10 פגישות בימים שונים. כל פגישה בת עד שעה.',
-      compShort: '50 ₪ בסיום כל מפגש',
+      compShort: '50 ₪ בסיום כל מפגש + בונוס 200 ₪ על הגעה לכל 10 המפגשים',
       comp: '50 ₪ בסיום כל מפגש. נבדק/ת שיגיע לכל 10 המפגשים יקבל בונוס על סך 200 ₪.',
       ages: '18-50',
       elig: ['בעלי חוש ריח תקין, בגילאי 18-50', 'ללא ניתוחים בחלל האף/ אף שבור', 'ללא נשים בהריון', 'ללא אלרגיות/רגישות יתר לריחות', 'ללא נטילת תרופות באופן קבוע', 'ללא אפילפסיה'],
@@ -202,8 +202,8 @@ const listView = t => head(t) + '<p class="count">' + esc(t.count(STUDIES.length
   return '<article class="card"><a class="thumb" href="#' + esc(s.id) + '" aria-label="' + esc(c.name) + '"><img src="' + esc(s.poster[lang]) + '" alt="" loading="lazy"></a>' +
     '<div class="cbody"><h2>' + esc(c.name) + '</h2>' + (c.lead ? '<p class="lead">' + esc(c.lead) + '</p>' : '') +
     '<dl class="specs"><div><dt>' + esc(t.sessions) + '</dt><dd>' + esc(c.sessionsShort) + '</dd></div>' +
-    '<div><dt>' + esc(t.comp) + '</dt><dd>' + esc(c.compShort) + '</dd></div>' +
     '<div><dt>' + esc(t.ages) + '</dt><dd>' + esc(c.ages) + '</dd></div>' +
+    '<div class="wide"><dt>' + esc(t.comp) + '</dt><dd>' + esc(c.compShort) + '</dd></div>' +
     '<div class="wide"><dt>' + esc(t.contact) + '</dt><dd><bdi dir="ltr">' + esc(s.contact) + '</bdi></dd></div></dl>' +
     '<a class="go" href="#' + esc(s.id) + '">' + esc(t.more) + '</a></div></article>';
 }).join('') + '</div>';
